@@ -101,6 +101,24 @@ for _,lang in ipairs({"deDE","enUS","frFR"}) do
     end
 end
 
+local targetedExpansion={"RESURRECTION","RENEW","POWER_WORD_SHIELD","SHADOW_WORD_PAIN"}
+env.math.random=function(limit) return limit end
+for _,lang in ipairs({"deDE","enUS","frFR"}) do
+    addon.db.outputLanguage=lang
+    for _,key in ipairs(targetedExpansion) do
+        state.hostile=key=="SHADOW_WORD_PAIN"
+        state.target=state.hostile and "Trainingspuppe" or "Verbuendeter"
+        local pool=addon.localeData[lang].texts[key].ziel
+        local marker=lang.."-"..key
+        pool[#pool+1]=marker
+        assert(addon.BuildText(key)==marker, lang.." did not select the target pool for "..key)
+        pool[#pool]=nil
+    end
+end
+env.math.random=defaultRandom
+state.hostile=true
+state.target="Trainingspuppe"
+
 addon.db.outputLanguage="deDE"
 env.RPChatMod={GetChatLanguageID=function() return 6 end}
 assert(addon.SendText("Vorwärts!"))
