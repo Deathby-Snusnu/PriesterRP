@@ -6,6 +6,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 LANGS = ("deDE", "enUS", "frFR")
 SPELLS = ["RESURRECTION","RENEW","POWER_WORD_SHIELD","SHADOW_WORD_PAIN","FADE"]
+TARGETED_SPELLS = SPELLS[:-1]
 RACES = ["DWARF","NIGHTELF","UNDEAD"]
 VERSION = "0.1.3"
 
@@ -37,13 +38,30 @@ class ExpandedVoices(unittest.TestCase):
                     self.assertRegex(ambient, rf"\b{race}\s*=\s*\{{")
                     self.assertIn(f"add(root.ambient.{race},", data)
                 lines = []
+                pools = {}
                 for line in data.splitlines():
                     if line.startswith("add(root."):
-                        lines.extend(re.findall(r'"([^"]+)"', line))
+                        match = re.match(
+                            r"add\(root\.(texts|ambient)\.([A-Z_]+)(?:\.(gruppe|ziel))?, \{ (.*) \}\)$",
+                            line,
+                        )
+                        self.assertIsNotNone(match, line)
+                        kind, key, pool, contents = match.groups()
+                        pool = pool or "ambient"
+                        variants = re.findall(r'"([^"]+)"', contents)
+                        pools[(kind, key, pool)] = variants
+                        lines.extend(variants)
+                for key in TARGETED_SPELLS:
+                    self.assertIn(f"add(root.texts.{key}.ziel,", data)
+                    self.assertEqual(
+                        pools[("texts", key, "gruppe")],
+                        pools[("texts", key, "ziel")],
+                    )
                 self.assertGreaterEqual(len(lines), 16)
                 self.assertTrue(all("%s" not in line for line in lines))
                 self.assertTrue(all(len(line.encode("utf-8")) <= 255 for line in lines))
-                self.assertEqual(len(lines), len(set(lines)))
+                for variants in pools.values():
+                    self.assertEqual(len(variants), len(set(variants)))
 
 if __name__ == "__main__":
     unittest.main()
