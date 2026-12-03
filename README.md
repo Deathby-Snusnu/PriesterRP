@@ -1,4 +1,18 @@
-## 0.1.3: Mehrsprachige Zauber- und Ambient-Stimmen (Entwurf)
+## Aktueller Quellstand: Version `0.1.4`
+
+Persönliche Textpools in `PriesterRP_CharacterDB.personalTexts` haben Vorrang vor MusicRP, Rassen- und Standardtexten. Beispiel (SavedVariables bei beendetem Spiel bearbeiten, vorher sichern):
+
+```lua
+personalTexts = {
+    RENEW = { ziel = {"Licht fuer %s!"}, gruppe = {"Licht bereit!"} },
+    FADE = {"*tritt in den Schatten.*"},
+    PRIVATE_NOTE = {"Eine eigene Szene."},
+},
+```
+
+Flache Listen und strukturierte Pools sind möglich. `%s` wird nur für ein gültiges, zur Fähigkeit passendes Ziel ersetzt; `%%` steht für ein Prozentzeichen. Ungültige Zeilen werden übersprungen; ohne brauchbare persönliche Zeile greifen die bestehenden Textpools. Eigene Schlüssel erscheinen in `/prrp list` und sind manuell aufrufbar. Die vorhandenen Klassen-, Chance-, Cooldown- und Ambient-Regeln bleiben erhalten. Die Pools sind pro Charakter, nicht pro Sprache. RPTextStudio-Oberfläche und Ingame-Abnahme werden separat geprüft.
+
+## Historischer Quellstand 0.1.3: Mehrsprachige Zauber- und Ambient-Stimmen (Entwurf)
 
 In der nächsten Entwicklungsstufe der RP-AddOn-Familie ergänzt `locales/<Sprache>/VoicesExpansion.lua` die bestehenden Textpools **additiv** in `deDE`, `enUS` und `frFR`. Die neue Datei wird erst nach `Texts.lua` und `Ambient.lua` geladen, damit die Tabellen bereits existieren. Eigene Textänderungen bleiben erhalten.
 

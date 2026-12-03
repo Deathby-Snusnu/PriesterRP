@@ -50,6 +50,11 @@ local function listKeys(mode)
             end
         end
     end
+    if mode ~= "racial" then
+        for key in pairs(addon.db.personalTexts or {}) do
+            if addon.HasPersonalTextKey(key) then add(key, "Persoenlich") end
+        end
+    end
     local names = {}
     for key in pairs(found) do names[#names + 1] = key end
     table.sort(names)
@@ -63,12 +68,13 @@ local function listKeys(mode)
             if mode == "all" then
                 local races = 0
                 local ability = false
+                local personal = found[key].Persoenlich
                 for source in pairs(found[key]) do
                     if source == "Faehigkeit" then ability = true
                     elseif source:sub(1, 5) == "Volk:" then races = races + 1 end
                 end
                 chunk[#chunk + 1] = key ..
-                    " [" .. (ability and "F" or "") .. (races > 0 and ("/V" .. races) or "") .. "]"
+                    " [" .. (personal and "P" or "") .. (ability and "F" or "") .. (races > 0 and ("/V" .. races) or "") .. "]"
             else
                 chunk[#chunk + 1] = key
             end
@@ -201,7 +207,7 @@ SlashCmdList["PRIESTERRP"] = function(message)
         notify(field .. ": " .. n)
     else
         local key = input:upper()
-        if not (addon.localeData.deDE.texts or {})[key] then
+        if not (addon.localeData.deDE.texts or {})[key] and not addon.HasPersonalTextKey(key) then
             notify("Unbekannter Faehigkeits-Schluessel: " .. key .. " (/prrp list)")
             return
         end
