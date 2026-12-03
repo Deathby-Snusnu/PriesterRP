@@ -1,7 +1,7 @@
 ## Interface: 16001
 ## Title: Priester RP
 ## Notes: Mehrsprachige Priestertexte für Licht, Disziplin und Schatten
-## Version: 0.1.4
+## Version: 0.1.5
 ## SavedVariablesPerCharacter: PriesterRP_CharacterDB
 ## OptionalDeps: RPChatMod
 
@@ -27,5 +27,6 @@ music\MusicRP.lua
 core\PersonalTexts.lua
 core\Text.lua
 core\Chat.lua
+core\CommandDiagnostics.lua
 core\Commands.lua
 PriesterRP.lua

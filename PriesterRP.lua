@@ -30,5 +30,5 @@ frame:SetScript("OnEvent", function()
     addon.InitializeDatabase()
     addon.ready = true
     if addon.ResetAmbientTimer then addon.ResetAmbientTimer() end
-    print("|cffffaa55PriesterRP 0.1.4 geladen.|r /prrp help")
+    print("|cffffaa55PriesterRP 0.1.5 geladen.|r /prrp help")
 end)
