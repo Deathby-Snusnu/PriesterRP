@@ -219,4 +219,49 @@ assert(addon.db.musicChance==100)
 env.SlashCmdList.PRIESTERRP("music off")
 assert(addon.ChooseMusicText("RENEW")==nil)
 
+-- SavedVariables overrides must win over MusicRP and survive DB initialization.
+local personal = {
+    RENEW = {ziel={"Licht fuer %s, 100%%!"}, gruppe={"Licht bereit"}},
+    FADE = {"%s", "*tritt in den Schatten.*"},
+    PRIVATE_NOTE = {"Eigene Szene"},
+}
+addon.db.personalTexts = personal
+addon.InitializeDatabase()
+assert(addon.db.personalTexts == personal)
+addon.db.musicEnabled, addon.db.musicChance = true, 100
+addon.db.ambientEnabled = false
+addon.ResetAmbientTimer()
+addon.db.textChance, addon.db.cooldown = 100, 0
+state.hostile = false
+state.target = "Ziel%1"
+for _, lang in ipairs({"deDE","enUS","frFR"}) do
+    addon.db.outputLanguage = lang
+    assert(addon.BuildText("RENEW") == "Licht fuer Ziel%1, 100%!")
+end
+env.issecretvalue = function(value) return value == "SECRET" end
+state.target = "SECRET"
+assert(addon.BuildText("RENEW") == "Licht bereit")
+state.target = "Bromli"
+assert(addon.BuildText("RENEW") == "Licht bereit", "self target must not be named")
+state.target = "Trainingspuppe"
+state.hostile = true
+assert(addon.BuildText("RENEW") == "Licht bereit")
+state.hostile = false
+assert(addon.BuildText("FADE") == "*tritt in den Schatten.*")
+env.SlashCmdList.PRIESTERRP("FADE")
+assert(state.sent[#state.sent].channel == "EMOTE")
+assert(state.sent[#state.sent].line == "tritt in den Schatten.")
+env.SlashCmdList.PRIESTERRP("list")
+assert(table.concat(state.messages,"\n"):find("PRIVATE_NOTE",1,true))
+env.SlashCmdList.PRIESTERRP("PRIVATE_NOTE")
+assert(state.sent[#state.sent].line == "Eigene Szene")
+addon.db.personalTexts.RENEW = {false,"","*","*broken","a|b","a\nb",string.rep("x",256),"%p"}
+assert(addon.BuildText("RENEW") == addon.ChooseMusicText("RENEW"))
+addon.db.personalTexts.RENEW = {"%s"}
+state.target = string.rep("x",256)
+assert(addon.BuildText("RENEW") == addon.ChooseMusicText("RENEW"))
+addon.db.personalTexts = "invalid"
+addon.InitializeDatabase()
+assert(type(addon.db.personalTexts) == "table")
+assert(addon.db.personalTexts.PRIVATE_NOTE == nil)
 print("PriesterRP runtime smoke checks passed.")

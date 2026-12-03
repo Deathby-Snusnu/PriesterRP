@@ -10,7 +10,16 @@ local function targetName(key)
     elseif mode == "F" then
         if type(UnitCanAssist) ~= "function" or not UnitCanAssist("player", "target") then return nil end
     else return nil end
-    return UnitName("target")
+    if type(UnitIsUnit) == "function" and UnitIsUnit("target", "player") then return nil end
+    local name = UnitName("target")
+    if type(issecretvalue) == "function" and issecretvalue(name) then return nil end
+    if type(name) ~= "string" or name == "" then return nil end
+    if type(UnitIsUnit) ~= "function" then
+        local player = UnitName("player")
+        if type(issecretvalue) == "function" and issecretvalue(player) then return nil end
+        if name == player then return nil end
+    end
+    return name
 end
 local function choose(pool)
     if type(pool) ~= "table" or #pool == 0 then return nil end
@@ -23,8 +32,10 @@ function addon.BuildText(key)
     local localized = addon.localeData[lang] or addon.localeData.deDE
     local entry = (localized.texts and localized.texts[key]) or
         (addon.localeData.deDE.texts and addon.localeData.deDE.texts[key])
-    if not entry then return nil end
     local target = targetName(key)
+    local personal = addon.GetPersonalText(key, target)
+    if personal then return personal end
+    if not entry then return nil end
     local music = addon.ChooseMusicText and addon.ChooseMusicText(key)
     if music then return music end
     local pool = target and entry.ziel or entry.gruppe
@@ -40,6 +51,16 @@ function addon.BuildText(key)
     end
     local line = choose(pool)
     if type(line) ~= "string" then return nil end
+    if not target and line:find("%s", 1, true) then
+        local alternatives = {}
+        for _, candidate in ipairs(entry.gruppe or {}) do
+            if type(candidate) == "string" and not candidate:find("%s", 1, true) then
+                alternatives[#alternatives+1] = candidate
+            end
+        end
+        line = choose(alternatives)
+        if not line then return nil end
+    end
     return (line:gsub("%%([s%%])", function(token)
         if token == "%" then return "%" end
         return target or ""

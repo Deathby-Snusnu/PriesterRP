@@ -5,6 +5,7 @@ function addon.InitializeDatabase()
         PriesterRP_CharacterDB = {}
     end
     addon.db = PriesterRP_CharacterDB
+    if type(addon.db.personalTexts) ~= "table" then addon.db.personalTexts = {} end
     for key, default in pairs(addon.defaults) do
         if addon.db[key] == nil then addon.db[key] = default end
     end

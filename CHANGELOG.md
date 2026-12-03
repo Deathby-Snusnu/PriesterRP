@@ -1,5 +1,18 @@
 # Changelog
 
+## Aktueller Quellstand: 0.1.4 (unveröffentlicht)
+
+Version `0.1.4` entspricht der aktuellen TOC.
+
+- Persönliche SavedVariables-Textpools vor MusicRP und Standardtexten, flache und strukturierte Listen, eigene manuelle Schlüssel.
+- Sichere Zielersetzung, Emote- und Längenvalidierung; ungültige Zeilen fallen auf vorhandene Pools zurück.
+- Geschützte Zielnamen und Selbstziele werden nicht interpoliert.
+- Bestehende Daten bleiben erhalten; Regressionstests und Dokumentation ergänzt.
+
+## Historischer Quellstand: 0.1.3
+
+- Mehrsprachige Zauber- und Ambient-Stimmen erweitert.
+
 ## 0.1.1 (Entwicklungsstand)
 
 - Die 56 zuvor vorhandenen Priester-Zauberschlüssel bleiben unverändert. Sechs ergänzende, ausdrücklich manuelle Rollenspielaktionen unterstützen Seelsorge, Andacht, Beistand, letzte Riten, Meditation und Schattenreflexion.
