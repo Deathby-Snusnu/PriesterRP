@@ -2,9 +2,14 @@
 local _, addon = ...
 
 -- Per-character overrides, compatible with the older class addons.
+local reservedCommands = {
+    HELP=true, STATUS=true, DEBUG=true, LIST=true, MUSIC=true, AMBIENT=true,
+    LANGUAGE=true, CHANNEL=true, CHANCE=true, COOLDOWN=true, RACIAL=true,
+}
 function addon.HasPersonalTextKey(key)
     local pools = addon.db and addon.db.personalTexts
-    return type(key) == "string" and key:match("^[A-Z][A-Z0-9_]*$") ~= nil
+    return type(key) == "string" and not reservedCommands[key]
+        and key:match("^[A-Z][A-Z0-9_]*$") ~= nil
         and type(pools) == "table" and type(pools[key]) == "table"
 end
 
