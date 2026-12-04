@@ -180,6 +180,10 @@ SlashCmdList["PRIESTERRP"] = function(message)
     local command, arg = input:match("^(%S+)%s*(.-)%s*$")
     command, arg = command and command:lower() or "help", arg or ""
     if not addon.ready or type(addon.db) ~= "table" then notify("Noch nicht initialisiert."); return end
+    if command == "lang" and arg == "" and addon.HasPersonalTextKey("LANG") then
+        addon.TryText("LANG")
+        return
+    end
     if addon.HandleCommandQuery(command, arg, "/prrp") then return end
     if command == "help" or command == "?" then help()
     elseif command == "status" then addon.CommandStatus()
