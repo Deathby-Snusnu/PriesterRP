@@ -8,7 +8,7 @@ LANGS = ("deDE", "enUS", "frFR")
 SPELLS = ["RESURRECTION","RENEW","POWER_WORD_SHIELD","SHADOW_WORD_PAIN","FADE"]
 TARGETED_SPELLS = SPELLS[:-1]
 RACES = ["DWARF","NIGHTELF","UNDEAD"]
-VERSION = "0.1.4"
+VERSION = "0.1.5"
 
 class ExpandedVoices(unittest.TestCase):
     def test_toc_load_order_and_version(self):

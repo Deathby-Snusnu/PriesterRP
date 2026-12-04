@@ -147,7 +147,7 @@ end
 
 local function help()
     notify("/prrp help | status | debug | list [racial|all]")
-    notify("/prrp music on|off|status|chance 0-100")
+    addon.CommandHelp("/prrp")
     notify("/prrp <SCHLUESSEL> (z.B. POWER_WORD_SHIELD), /prrp ambient [test|on|off|status]")
     notify("/prrp chance 0-100 | cooldown 0-3600 | racial 0-100")
     notify("/prrp ambient chance 0-100 | combat on/off | interval MIN MAX")
@@ -180,13 +180,18 @@ SlashCmdList["PRIESTERRP"] = function(message)
     local command, arg = input:match("^(%S+)%s*(.-)%s*$")
     command, arg = command and command:lower() or "help", arg or ""
     if not addon.ready or type(addon.db) ~= "table" then notify("Noch nicht initialisiert."); return end
+    if command == "lang" and arg == "" and addon.HasPersonalTextKey("LANG") then
+        addon.TryText("LANG")
+        return
+    end
+    if addon.HandleCommandQuery(command, arg, "/prrp") then return end
     if command == "help" or command == "?" then help()
-    elseif command == "status" then status()
-    elseif command == "debug" then debug()
+    elseif command == "status" then addon.CommandStatus()
+    elseif command == "debug" then addon.CommandDebug("PRIEST", "0.1.5")
     elseif command == "list" then listKeys(arg:lower())
     elseif command == "music" then HandleMusic(arg)
     elseif command == "ambient" then ambient(arg)
-    elseif command == "language" then
+    elseif command == "language" or command == "lang" then
         local lang = languages[arg:lower()]
         if not lang then notify("Benutzung: /prrp language deDE|enUS|frFR"); return end
         addon.db.outputLanguage = lang
