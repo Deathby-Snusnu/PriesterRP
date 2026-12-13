@@ -1,4 +1,10 @@
-## Aktueller Quellstand: 0.1.5 (unveröffentlicht)
+## Aktueller Quellstand: 0.2.0 (unveröffentlicht)
+
+- Identische Rassen-Schulpools nicht mehr auf zahlreiche Fähigkeiten vervielfältigt; elf bestehende Volksprofile erhalten eigene Stimmen für INNER_FOCUS, HEAL und MIND_BLAST in drei Sprachen, zusätzlich zu den vier bisherigen individuellen Schlüsseln.
+- 24 allgemeine Fähigkeiten und manuelle RP-Szenen mit eigenen Dialogen und Emotes in allen Sprachen ergänzt.
+- Schulmotive bleiben dedupliziert für Ambient erhalten; alle anderen Fähigkeiten verwenden ihre spezifischen allgemeinen Texte. Keine Änderungen an Zielauflösung, Chat, Events oder persönlichen Daten. Ingame-Abnahme offen.
+
+## Historischer Quellstand: 0.1.5 (unveröffentlicht)
 
 - Version `0.1.5` entspricht der TOC.
 - Gemeinsame Konsolenhilfe, Status, Debug, Sprachalias lang und lesende Abfragen. Keine Änderung der Textpools oder SavedVariables.

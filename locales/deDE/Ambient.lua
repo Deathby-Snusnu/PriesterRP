@@ -2,7 +2,7 @@
 local _, addon = ...
 addon.localeData.deDE.ambient = {
     DWARF = { "Bei meinen Ahnen, der Glaube trägt auch ohne Helm.", "Der Berg steht still. Das Licht in mir nicht.", "Wer die Tiefe kennt, erschrickt nicht vor Schatten.", "*klopft mit den Knöcheln gegen das heilige Symbol*", "*murmelt ein raues Gebet zwischen zusammengebissenen Zähnen*" },
-    GNOME = { "Ich habe das Wunder nachgemessen. Es widerspricht jeder Gleichung.", "Ein bisschen Heilung, ein bisschen Feldforschung.", "Selbst die Dunkelheit hat messbare Grenzen. Vermutlich.", "*richtet seine Brille und prüft eine leuchtende Skizze*", "*notiert verwundert eine unerklärliche Beobachtung*" },
+    GNOME = { "Ich habe das Wunder nachgemessen. Es widerspricht jeder Gleichung.", "Ein bisschen Heilung, ein bisschen Feldforschung.", "Selbst die Dunkelheit hat messbare Grenzen. Vermutlich.", "*richtet die Brille und prüft eine leuchtende Skizze*", "*notiert verwundert eine unerklärliche Beobachtung*" },
     HUMAN = { "Ein Eid ist nur so stark wie die Tat danach.", "Ich bete nicht für Ruhm, sondern für die Heimkehr.", "Wo Angst regiert, schulden wir einander Mut.", "*legt die Hand auf das Wappen am Herzen*", "*senkt kurz den Kopf und fasst neuen Mut*" },
     NIGHTELF = { "Unter Elunes Sternen ist selbst Schweigen ein Gebet.", "Der Mond schenkt Licht, ohne ein Wort zu verlangen.", "Auch ein langer Schatten wandert mit den Jahreszeiten.", "*zeichnet eine Mondsichel in die Luft*", "*lauscht dem Wind zwischen den Blättern*" },
     DRAENEI = { "Die Naaru lehrten Geduld. Sie erwähnten nicht, wie schwer sie ist.", "Ich habe Welten fallen sehen und dennoch Hoffnung bewahrt.", "Ein Schatten ist kein Ende. Er erinnert uns nur an die Richtung.", "*berührt behutsam einen Kristall am Gewand*", "*neigt ehrfürchtig das Haupt zu einem fernen Klang*" },
@@ -14,3 +14,17 @@ addon.localeData.deDE.ambient = {
     HIGH_ELF = { "Selbst im Exil findet das Licht einen Weg.", "Eine ruhige Hand heilt mehr als ein lauter Schwur.", "Erinnerungen werfen lange Schatten, auch nach Jahrhunderten.", "*hebt ein schlichtes Amulett mit feiner Gravur*", "*verweilt einen Atemzug lang bei einer alten Erinnerung*" },
     NEUTRAL = { "Manchmal ist Zuhören das erste Wunder.", "Ich bete nicht gegen die Angst, sondern für den Mut.", "Die Stille hat überraschend viele Stimmen.", "*faltet die Hände und schließt für einen Moment die Augen*", "*atmet bedächtig aus und lässt die Schultern sinken*" },
 }
+
+-- Retain former shared school motifs as ambient, without duplicates.
+local root = addon.localeData.deDE
+for race, schools in pairs(root.schoolVoices) do
+    local pool = assert(root.ambient[race],race)
+    local seen = {}
+    for _, line in ipairs(pool) do seen[line] = true end
+    for _, school in ipairs({"D","H","S"}) do
+        for _, line in ipairs(schools[school]) do
+            if not seen[line] then pool[#pool+1]=line; seen[line]=true end
+        end
+    end
+end
+root.schoolVoices = nil

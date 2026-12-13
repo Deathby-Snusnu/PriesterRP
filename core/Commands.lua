@@ -187,7 +187,7 @@ SlashCmdList["PRIESTERRP"] = function(message)
     if addon.HandleCommandQuery(command, arg, "/prrp") then return end
     if command == "help" or command == "?" then help()
     elseif command == "status" then addon.CommandStatus()
-    elseif command == "debug" then addon.CommandDebug("PRIEST", "0.1.5")
+    elseif command == "debug" then addon.CommandDebug("PRIEST", "0.2.0")
     elseif command == "list" then listKeys(arg:lower())
     elseif command == "music" then HandleMusic(arg)
     elseif command == "ambient" then ambient(arg)

@@ -1,4 +1,8 @@
-## Aktueller Quellstand: Version `0.1.5`
+## Aktueller Quellstand: Version `0.2.0`
+
+Redaktionelle Inhaltswelle: elf vorhandene Volksprofile mit jeweils sieben individuell verfassten Fähigkeitspools (Schild, Erneuerung, Schattenwort: Schmerz, Auferstehung, Innerer Fokus, Heilen, Gedankenschlag) in DE/EN/FR. Die pauschale Zuordnung identischer Schul-Pools zu 56 Fähigkeiten entfällt. Fähigkeiten ohne individuellen Rassenpool verwenden ihren allgemeinen, fähigkeitsspezifischen Pool. Die alten Schulmotive werden ohne Duplikate in Ambient übernommen. Zusätzlich 24 allgemeine Fähigkeiten und manuelle Szenen mit zwei eigenen Varianten je Sprache vertieft; alle 62 allgemeinen RP-Schlüssel bleiben erhalten. Das ist eine bewusste Verringerung der nominellen Rassen-Schlüsselabdeckung zugunsten tatsächlicher Individualität, keine vollständige Volk/Klasse-Matrix. Zielregeln, persönliche Texte, Chat, Events und SavedVariables bleiben unverändert. Ingame-Abnahme offen.
+
+## Historischer Quellstand: Version `0.1.5`
 
 Gemeinsame Konsolenhilfe, Status und Debug, Sprachalias `lang` und lesende Einstellungsabfragen für chance, cooldown, racial, language/lang und channel. Diagnose bleibt lokal; keine neuen Events oder Chat-Automatik. Bestehende Makros und Einstellungen bleiben erhalten.
 

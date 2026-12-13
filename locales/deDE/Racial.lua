@@ -7,9 +7,9 @@ local voices = {
         S = { "Wer die Tiefe kennt, erschrickt nicht vor Schatten.", "*klopft mit den Knöcheln gegen das heilige Symbol*", "*murmelt ein raues Gebet zwischen zusammengebissenen Zähnen*" },
     },
     GNOME = {
-        D = { "Ich habe das Wunder nachgemessen. Es widerspricht jeder Gleichung.", "*richtet seine Brille und prüft eine leuchtende Skizze*", "*notiert verwundert eine unerklärliche Beobachtung*" },
-        H = { "Ein bisschen Heilung, ein bisschen Feldforschung.", "*richtet seine Brille und prüft eine leuchtende Skizze*", "*notiert verwundert eine unerklärliche Beobachtung*" },
-        S = { "Selbst die Dunkelheit hat messbare Grenzen. Vermutlich.", "*richtet seine Brille und prüft eine leuchtende Skizze*", "*notiert verwundert eine unerklärliche Beobachtung*" },
+        D = { "Ich habe das Wunder nachgemessen. Es widerspricht jeder Gleichung.", "*richtet die Brille und prüft eine leuchtende Skizze*", "*notiert verwundert eine unerklärliche Beobachtung*" },
+        H = { "Ein bisschen Heilung, ein bisschen Feldforschung.", "*richtet die Brille und prüft eine leuchtende Skizze*", "*notiert verwundert eine unerklärliche Beobachtung*" },
+        S = { "Selbst die Dunkelheit hat messbare Grenzen. Vermutlich.", "*richtet die Brille und prüft eine leuchtende Skizze*", "*notiert verwundert eine unerklärliche Beobachtung*" },
     },
     HUMAN = {
         D = { "Ein Eid ist nur so stark wie die Tat danach.", "*legt die Hand auf das Wappen am Herzen*", "*senkt kurz den Kopf und fasst neuen Mut*" },
@@ -59,11 +59,7 @@ local voices = {
 }
 local pools = {}
 for race, groups in pairs(voices) do
-    local abilities = {}
-    for key, school in pairs(addon.spellGroups) do
-        abilities[key] = groups[school]
-    end
-    pools[race] = abilities
+    pools[race] = {}
 end
 addon.localeData.deDE.racial = pools
 
@@ -82,7 +78,7 @@ for _, line in ipairs({
     "*verstummt, als wäre ein fernes Hämmern tief im Fels zu hören.*",
 }) do table.insert(voices.DWARF.S, line) end
 
--- Spell-specific racial voices; school-based pools remain the fallback.
+-- Spell-specific racial voices; other abilities use the general ability pool.
 -- These entries are deliberately target-neutral and use *...* for /me.
 local specificVoices = {
     DWARF = {
@@ -94,7 +90,7 @@ local specificVoices = {
     GNOME = {
         POWER_WORD_SHIELD = { "Schutzfeld stabil. Dass es aus Glauben besteht, ist eine technische Einzelheit.", "*zeichnet rasch einen Kreis und misst seine Leuchtkraft mit einer winzigen Linse.*", "Keine Sorge, die Konstruktion hält. Zumindest laut meiner Rechnung.", "*tippt auf ein kleines Messgerät, während eine schimmernde Hülle entsteht.*" },
         RENEW = { "Das ist keine Sofortreparatur. Das ist sorgfältige Wartung am lebenden Objekt.", "*beobachtet konzentriert, wie das Licht die Wundränder schließt.*", "Eine kleine Dosis Hoffnung, gleichmäßig verteilt.", "*zeichnet mehrere winzige Heilzeichen wie Punkte in einem Diagramm.*" },
-        SHADOW_WORD_PAIN = { "Interessant. Der Schatten reagiert sogar auf schlechte Gedanken.", "*schreibt hastig ein Warnzeichen auf den Rand seiner Notizen.*", "Ich sollte diese Formel nicht laut vor dem Frühstück testen.", "*richtet die Brille und lässt ein dunkles Flimmern von der Fingerspitze gleiten.*" },
+        SHADOW_WORD_PAIN = { "Interessant. Der Schatten reagiert sogar auf schlechte Gedanken.", "*schreibt hastig ein Warnzeichen auf den Rand der Notizen.*", "Ich sollte diese Formel nicht laut vor dem Frühstück testen.", "*richtet die Brille und lässt ein dunkles Flimmern von der Fingerspitze gleiten.*" },
         RESURRECTION = { "Ein Neustart ist möglich. Diesmal bitte ohne unerwartetes Herunterfahren.", "*legt zwei Finger an die Stirn des Gefallenen und zählt leise mit.*", "Zurück ins Leben. Ich kann die Methode später erklären.", "*hält den Atem an, als der erste Lichtfunke die Stille durchbricht.*" },
     },
     UNDEAD = {
@@ -161,4 +157,70 @@ for race, spells in pairs(specificVoices) do
             end
         end
     end
+end
+
+-- Preserve school motifs as ambient material instead of broadcasting the same
+-- phrases through every ability of a school.
+addon.localeData.deDE.schoolVoices = voices
+
+-- Individual racial treatments for three additional representative abilities.
+local individual = {
+    DWARF = {
+        INNER_FOCUS = {"Der Verstand braucht einen festen Stand. Wie ein Amboss.", "*legt einen glatt geschliffenen Stein in die Hand und zählt ruhige Atemzüge.*"},
+        HEAL = {"Ein gebrochener Stollen braucht Stützen, ein erschöpftes Herz braucht Zeit.", "*lässt warmes Licht durch die rauen Handflächen sickern.*"},
+        MIND_BLAST = {"Die tiefste Grube ist die, die man sich selber gräbt.", "*dreht einen dunklen Erzsplitter zwischen den Fingern, bis ein Schatten aufsteigt.*"},
+    },
+    GNOME = {
+        INNER_FOCUS = {"Gedankengang stabilisiert. Ablenkungen werden separat protokolliert.", "*schiebt die Brille zurecht und lässt ein winziges Lichtzeichen in gleichmäßigem Takt pulsieren.*"},
+        HEAL = {"Heilung ist keine Reparatur. Diesen Unterschied habe ich mir notiert.", "*beobachtet den gleichmäßigen Lichtstrom durch eine kleine Vergrößerungslinse.*"},
+        MIND_BLAST = {"Die Hypothese über das Unterbewusstsein war wohl etwas optimistisch.", "*verfolgt ein dunkles Flimmern und hält mitten in einer Notiz inne.*"},
+    },
+    HUMAN = {
+        INNER_FOCUS = {"Die Glocken mögen läuten. Meine Aufmerksamkeit bleibt hier.", "*legt das Gebetbuch beiseite und sammelt schweigend die Gedanken.*"},
+        HEAL = {"Ein offenes Ohr ist manchmal der Anfang einer Heilung.", "*zieht einen Stuhl näher und lässt einen ruhigen Lichtschein aufsteigen.*"},
+        MIND_BLAST = {"Hinter jeder verschlossenen Tür kann ein alter Zweifel wohnen.", "*senkt das Gebetbuch und lässt eine dunkle Rune über dem Einband schweben.*"},
+    },
+    NIGHTELF = {
+        INNER_FOCUS = {"Elunes Mond wandert auch durch eine wolkenverhangene Nacht.", "*folgt mit den Fingerspitzen einer gedachten Mondbahn und hält den Atem ruhig.*"},
+        HEAL = {"Möge der Mond die Müdigkeit sanft von diesem Ort tragen.", "*lässt einen silbernen Lichtfaden wie Tau zwischen den Händen glitzern.*"},
+        MIND_BLAST = {"Die Dämmerung kennt Gedanken, die der Mittag nie zu hören bekommt.", "*verfolgt die schmale Grenze zwischen Mondlicht und Schatten mit dem Blick.*"},
+    },
+    DRAENEI = {
+        INNER_FOCUS = {"Die lange Reise lehrte mich, einen Augenblick ganz bewusst zu leben.", "*hält einen klaren Kristall still, bis die Lichtreflexe zur Ruhe kommen.*"},
+        HEAL = {"Auch fern der Heimat können wir einander Geborgenheit schenken.", "*lässt einen goldenen Lichtbogen aus einem Kristall über die Hände wandern.*"},
+        MIND_BLAST = {"Der Schatten erinnert mich an verlorene Welten, nicht an verlorene Hoffnung.", "*betrachtet eine dunkle Reflexion im Kristall und zieht die Hand langsam zurück.*"},
+    },
+    ORC = {
+        INNER_FOCUS = {"Meine Gedanken gehören mir. Auch der Zorn muss warten.", "*drückt die Faust gegen die Brust und zählt schweigend die Herzschläge.*"},
+        HEAL = {"Die Sippe braucht nicht nur Stärke, sondern auch heilende Hände.", "*hält die Hände über das warme Licht und neigt ehrfürchtig den Kopf.*"},
+        MIND_BLAST = {"Nicht jeder Ruf aus der Dunkelheit verdient eine Antwort.", "*fasst das Ahnenamulett fest, während dunkle Funken um die Finger kreisen.*"},
+    },
+    TROLL = {
+        INNER_FOCUS = {"Eine Pause im Takt gehört genauso zur Musik wie der Trommelschlag.", "*hält eine geschnitzte Perle zwischen zwei Fingern und wartet auf den nächsten Atemzug.*"},
+        HEAL = {"Die Loa mögen lächeln, wenn wieder jemand auf die Beine kommt.", "*wiegt die Hände in einem sanften Rhythmus, während warmes Licht aufsteigt.*"},
+        MIND_BLAST = {"Manche Geschichten erzählt man besser erst nach Sonnenaufgang.", "*dreht eine dunkle Perle und lauscht einem leisen, unregelmäßigen Echo.*"},
+    },
+    TAUREN = {
+        INNER_FOCUS = {"Die Ebene muss nicht schweigen, damit ich meine Gedanken höre.", "*setzt die Hufe ruhig auf und atmet im gleichmäßigen Takt der Brust.*"},
+        HEAL = {"Die Wärme der Sonne gehört nicht nur den Starken.", "*öffnet die breiten Hände und lässt einen sanften Sonnenschimmer aufsteigen.*"},
+        MIND_BLAST = {"Ein Gedanke kann sich verirren wie ein Kalb im Nebel.", "*beobachtet einen dunklen Faden, der sich wie Nebel über die Hand legt.*"},
+    },
+    UNDEAD = {
+        INNER_FOCUS = {"Meine Konzentration ist ausgezeichnet. Wenigstens stört kein Herzklopfen.", "*ordnet die ausgefranste Stola und hält die knochigen Finger reglos.*"},
+        HEAL = {"Lebende Körper sind erstaunlich reparaturfreudig. Das ist erfreulich.", "*hält die kühlen Hände in einen warmen Lichtschein und hebt eine Braue.*"},
+        MIND_BLAST = {"Ich kenne unangenehme Gedanken. Manche wohnen sogar mietfrei bei mir.", "*verfolgt mit trockenem Lächeln einen Schatten, der über die Fingerknöchel kriecht.*"},
+    },
+    BLOODELF = {
+        INNER_FOCUS = {"Präzision beginnt nicht bei der Geste, sondern bei der Absicht.", "*richtet drei schwebende Lichtpunkte in vollkommener Linie aus.*"},
+        HEAL = {"Auch ein feiner Lichtfaden kann eine schwere Last tragen.", "*führt einen goldenen Lichtfaden in einem sorgfältig bemessenen Bogen.*"},
+        MIND_BLAST = {"Die Finsternis ist kein Schmuckstück. Man sollte sie nicht aus Eitelkeit tragen.", "*ordnet eine schmale dunkle Rune und betrachtet ihre unruhigen Ränder.*"},
+    },
+    HIGH_ELF = {
+        INNER_FOCUS = {"Jahrhunderte ändern nichts an der Notwendigkeit eines klaren Gedankens.", "*hält das schlichte Amulett ruhig und verfolgt einen gleichmäßigen Lichtpuls.*"},
+        HEAL = {"Wir können verlorene Jahre nicht zurückgeben, wohl aber einen neuen Morgen.", "*lässt einen hellen Schimmer an der Gravur des alten Amuletts entlangwandern.*"},
+        MIND_BLAST = {"Nicht jede Erinnerung sollte in der Dunkelheit wieder aufgesucht werden.", "*schließt die Hand um das Amulett, bis ein dunkles Echo langsam verhallt.*"},
+    },
+}
+for race, spells in pairs(individual) do
+    for key, lines in pairs(spells) do pools[race][key] = lines end
 end

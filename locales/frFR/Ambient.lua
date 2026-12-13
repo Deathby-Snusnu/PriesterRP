@@ -14,3 +14,17 @@ addon.localeData.frFR.ambient = {
     HIGH_ELF = { "Même en exil, la Lumière trouve son chemin.", "Une main calme soigne mieux qu'un serment crié.", "Les souvenirs projettent de longues ombres.", "*soulève une modeste amulette gravée*", "*s'attarde un instant sur un vieux souvenir*" },
     NEUTRAL = { "Parfois, écouter est le premier miracle.", "Je ne prie pas contre la peur, mais pour le courage.", "Le silence a étonnamment beaucoup de voix.", "*joint les mains et ferme un instant les yeux*", "*expire lentement et détend ses épaules*" },
 }
+
+-- Retain former shared school motifs as ambient, without duplicates.
+local root = addon.localeData.frFR
+for race, schools in pairs(root.schoolVoices) do
+    local pool = assert(root.ambient[race],race)
+    local seen = {}
+    for _, line in ipairs(pool) do seen[line] = true end
+    for _, school in ipairs({"D","H","S"}) do
+        for _, line in ipairs(schools[school]) do
+            if not seen[line] then pool[#pool+1]=line; seen[line]=true end
+        end
+    end
+end
+root.schoolVoices = nil

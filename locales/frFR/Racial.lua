@@ -59,15 +59,11 @@ local voices = {
 }
 local pools = {}
 for race, groups in pairs(voices) do
-    local abilities = {}
-    for key, school in pairs(addon.spellGroups) do
-        abilities[key] = groups[school]
-    end
-    pools[race] = abilities
+    pools[race] = {}
 end
 addon.localeData.frFR.racial = pools
 
--- Spell-specific racial voices; school-based pools remain the fallback.
+-- Spell-specific racial voices; other abilities use the general ability pool.
 -- These entries are deliberately target-neutral and use *...* for /me.
 local specificVoices = {
     DWARF = {
@@ -146,4 +142,70 @@ for race, spells in pairs(specificVoices) do
             end
         end
     end
+end
+
+-- Preserve school motifs as ambient material instead of broadcasting the same
+-- phrases through every ability of a school.
+addon.localeData.frFR.schoolVoices = voices
+
+-- Individual racial treatments for three additional representative abilities.
+local individual = {
+    DWARF = {
+        INNER_FOCUS = {"L'esprit a besoin d'appuis solides, comme une enclume.", "*tient une pierre polie et compte ses respirations paisibles.*"},
+        HEAL = {"Une galerie effondrée exige des étais, un cœur épuisé du temps.", "*laisse filtrer une lumière chaude entre ses paumes rugueuses.*"},
+        MIND_BLAST = {"Le puits le plus profond est celui qu'on creuse soi-même.", "*tourne un éclat de minerai sombre entre ses doigts jusqu'à ce qu'une ombre s'élève.*"},
+    },
+    GNOME = {
+        INNER_FOCUS = {"Processus mental stabilisé. Les distractions seront consignées séparément.", "*ajuste ses lunettes et fait pulser un minuscule signe lumineux à intervalles réguliers.*"},
+        HEAL = {"Guérir n'est pas réparer. J'ai noté cette distinction.", "*observe le courant lumineux régulier à travers une petite loupe.*"},
+        MIND_BLAST = {"Mon hypothèse sur le subconscient était sans doute un peu optimiste.", "*suit un scintillement sombre et s'interrompt au milieu d'une note.*"},
+    },
+    HUMAN = {
+        INNER_FOCUS = {"Que les cloches sonnent. Mon attention demeure ici.", "*pose le livre de prières et rassemble ses pensées en silence.*"},
+        HEAL = {"Une oreille attentive est parfois le début de la guérison.", "*rapproche une chaise et fait monter une lueur paisible.*"},
+        MIND_BLAST = {"Un vieux doute peut habiter derrière chaque porte close.", "*abaisse le livre de prières et laisse une rune sombre flotter au-dessus.*"},
+    },
+    NIGHTELF = {
+        INNER_FOCUS = {"La lune d'Élune poursuit sa course même sous les nuages.", "*suit du bout des doigts une trajectoire lunaire imaginaire et respire calmement.*"},
+        HEAL = {"Que la lune emporte doucement la fatigue de ce lieu.", "*laisse un fil argenté scintiller telle la rosée entre ses mains.*"},
+        MIND_BLAST = {"Le crépuscule connaît des pensées que midi n'entend jamais.", "*suit du regard la fine frontière entre le clair de lune et l'ombre.*"},
+    },
+    DRAENEI = {
+        INNER_FOCUS = {"Le long voyage m'a appris à vivre pleinement un instant.", "*immobilise un cristal limpide jusqu'à ce que ses reflets s'apaisent.*"},
+        HEAL = {"Même loin du foyer, nous pouvons nous offrir un refuge.", "*laisse un arc doré passer d'un cristal à ses mains.*"},
+        MIND_BLAST = {"L'ombre me rappelle les mondes perdus, non l'espoir perdu.", "*observe un reflet sombre dans le cristal et retire lentement la main.*"},
+    },
+    ORC = {
+        INNER_FOCUS = {"Mes pensées m'appartiennent. Même la colère doit attendre.", "*presse le poing contre sa poitrine et compte les battements en silence.*"},
+        HEAL = {"Le clan a besoin de mains guérisseuses autant que de force.", "*tient ses mains au-dessus de la lumière chaude et incline la tête.*"},
+        MIND_BLAST = {"Tous les appels des ténèbres ne méritent pas de réponse.", "*serre l'amulette ancestrale tandis que des étincelles sombres tournent autour des doigts.*"},
+    },
+    TROLL = {
+        INNER_FOCUS = {"Une pause dans le rythme fait autant partie de la musique que le tambour.", "*tient une perle sculptée entre deux doigts et attend le prochain souffle.*"},
+        HEAL = {"Que les loas sourient lorsque quelqu'un retrouve ses appuis.", "*balance doucement les mains tandis qu'une lumière chaude s'élève.*"},
+        MIND_BLAST = {"Certaines histoires se racontent mieux après le lever du soleil.", "*tourne une perle sombre et écoute un faible écho irrégulier.*"},
+    },
+    TAUREN = {
+        INNER_FOCUS = {"La plaine n'a pas besoin de se taire pour que j'entende mes pensées.", "*pose calmement ses sabots et respire à un rythme régulier.*"},
+        HEAL = {"La chaleur du soleil n'appartient pas seulement aux plus forts.", "*ouvre ses larges mains et fait monter une douce lueur solaire.*"},
+        MIND_BLAST = {"Une pensée peut s'égarer tel un veau dans la brume.", "*observe un fil sombre se déposer sur sa main comme de la brume.*"},
+    },
+    UNDEAD = {
+        INNER_FOCUS = {"Ma concentration est excellente. Aucun battement de cœur ne me distrait, au moins.", "*ajuste son étole effilochée et immobilise ses doigts osseux.*"},
+        HEAL = {"Les corps vivants se réparent avec une étonnante bonne volonté. C'est réjouissant.", "*tient ses mains froides dans une lueur chaude et hausse un sourcil.*"},
+        MIND_BLAST = {"Je connais les pensées désagréables. Certaines logent même chez moi gratuitement.", "*observe avec un sourire sec une ombre ramper sur ses phalanges.*"},
+    },
+    BLOODELF = {
+        INNER_FOCUS = {"La précision commence par l'intention, non par le geste.", "*aligne parfaitement trois points de lumière flottants.*"},
+        HEAL = {"Même un fin fil de lumière peut porter un lourd fardeau.", "*guide un fil doré dans un arc soigneusement mesuré.*"},
+        MIND_BLAST = {"Les ténèbres ne sont pas un bijou. On ne devrait pas les porter par vanité.", "*aligne une fine rune sombre et observe ses contours agités.*"},
+    },
+    HIGH_ELF = {
+        INNER_FOCUS = {"Les siècles ne diminuent pas la nécessité d'une pensée claire.", "*immobilise sa simple amulette et suit une pulsation lumineuse régulière.*"},
+        HEAL = {"Nous ne pouvons rendre les années perdues, mais nous pouvons offrir un nouveau matin.", "*laisse une lueur parcourir la gravure de son ancienne amulette.*"},
+        MIND_BLAST = {"Tous les souvenirs ne devraient pas être revisités dans l'obscurité.", "*referme la main sur son amulette jusqu'à ce qu'un écho sombre s'éteigne.*"},
+    },
+}
+for race, spells in pairs(individual) do
+    for key, lines in pairs(spells) do pools[race][key] = lines end
 end

@@ -41,7 +41,8 @@ class PriestCatalogTests(unittest.TestCase):
                 self.assertEqual(len(set(keys) - set(groups)), 6)
                 self.assertIn("ziel = {", text)
                 racial = (ROOT / "locales" / lang / "Racial.lua").read_text(encoding="utf-8")
-                self.assertIn("for key, school in pairs(addon.spellGroups)", racial)
+                self.assertNotIn("abilities[key] = groups[school]", racial)
+                self.assertIn("local individual = {", racial)
                 ambient = (ROOT / "locales" / lang / "Ambient.lua").read_text(encoding="utf-8")
                 for race in RACES:
                     self.assertIn(race + " = {", racial)
