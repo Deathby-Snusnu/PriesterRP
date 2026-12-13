@@ -14,21 +14,20 @@ QUOTED = re.compile(r'"(?:\\.|[^"\\])*"')
 
 
 class SpecificPriestVoicesTests(unittest.TestCase):
-    def test_school_fallback_and_overrides_are_compatible(self):
+    def test_individual_pools_replace_school_aliases(self):
         init = (ROOT / "locales" / "Init.lua").read_text(encoding="utf-8")
         for spell in SPELLS:
             self.assertIn(spell + ' = "', init)
         for locale in LOCALES:
             with self.subTest(locale=locale):
                 src = (ROOT / "locales" / locale / "Racial.lua").read_text(encoding="utf-8")
-                self.assertIn("for key, school in pairs(addon.spellGroups)", src)
-                self.assertIn("abilities[key] = groups[school]", src)
+                self.assertNotIn("for key, school in pairs(addon.spellGroups)", src)
+                self.assertNotIn("abilities[key] = groups[school]", src)
                 self.assertIn("local specificVoices = {", src)
                 self.assertIn("abilities[key] = variants", src)
-                # Overrides must be applied after the shared fallback pools are built.
-                self.assertLess(src.index("abilities[key] = groups[school]"),
-                                src.index("abilities[key] = variants"))
-                tail = src.split("local specificVoices = {", 1)[1]
+                self.assertIn("local individual = {", src)
+                self.assertIn("schoolVoices = voices", src)
+                tail = src.split("local specificVoices = {", 1)[1].split("local individual = {", 1)[0]
                 self.assertEqual(
                     len(re.findall(r'^    (?:DWARF|GNOME|UNDEAD|NIGHTELF|TROLL|DRAENEI|HUMAN|ORC|TAUREN|BLOODELF|HIGH_ELF) = \{$', tail, re.M)),
                     len(RACES),
@@ -46,7 +45,7 @@ class SpecificPriestVoicesTests(unittest.TestCase):
         for locale in LOCALES:
             with self.subTest(locale=locale):
                 src = (ROOT / "locales" / locale / "Racial.lua").read_text(encoding="utf-8")
-                tail = src.split("local specificVoices = {", 1)[1]
+                tail = src.split("local specificVoices = {", 1)[1].split("local individual = {", 1)[0]
                 for key, raw in ENTRY.findall(tail):
                     variants = [json.loads(m.group()) for m in QUOTED.finditer(raw)]
                     self.assertEqual(len(variants), 4, key)
