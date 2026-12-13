@@ -59,15 +59,11 @@ local voices = {
 }
 local pools = {}
 for race, groups in pairs(voices) do
-    local abilities = {}
-    for key, school in pairs(addon.spellGroups) do
-        abilities[key] = groups[school]
-    end
-    pools[race] = abilities
+    pools[race] = {}
 end
 addon.localeData.enUS.racial = pools
 
--- Spell-specific racial voices; school-based pools remain the fallback.
+-- Spell-specific racial voices; other abilities use the general ability pool.
 -- These entries are deliberately target-neutral and use *...* for /me.
 local specificVoices = {
     DWARF = {
@@ -146,4 +142,70 @@ for race, spells in pairs(specificVoices) do
             end
         end
     end
+end
+
+-- Preserve school motifs as ambient material instead of broadcasting the same
+-- phrases through every ability of a school.
+addon.localeData.enUS.schoolVoices = voices
+
+-- Individual racial treatments for three additional representative abilities.
+local individual = {
+    DWARF = {
+        INNER_FOCUS = {"The mind needs firm footing, just like an anvil.", "*holds a polished stone and counts steady breaths.*"},
+        HEAL = {"A collapsed tunnel needs supports; a weary heart needs time.", "*lets warm light seep through the rough palms.*"},
+        MIND_BLAST = {"The deepest pit is the one you dig yourself.", "*turns a dark ore fragment between the fingers until a shadow rises.*"},
+    },
+    GNOME = {
+        INNER_FOCUS = {"Thought process stabilized. Distractions will be logged separately.", "*adjusts the spectacles and lets a tiny light sigil pulse steadily.*"},
+        HEAL = {"Healing is not repair. I have made a note of the distinction.", "*observes the steady stream of light through a small magnifying lens.*"},
+        MIND_BLAST = {"My hypothesis about the subconscious may have been optimistic.", "*follows a dark flicker and pauses halfway through a note.*"},
+    },
+    HUMAN = {
+        INNER_FOCUS = {"Let the bells ring. My attention stays here.", "*sets the prayer book aside and silently gathers the thoughts.*"},
+        HEAL = {"An attentive ear is sometimes the beginning of healing.", "*draws a chair closer and raises a calm glow.*"},
+        MIND_BLAST = {"An old doubt may live behind every closed door.", "*lowers the prayer book and lets a dark rune hover over its cover.*"},
+    },
+    NIGHTELF = {
+        INNER_FOCUS = {"Elune's moon travels even through a cloudy night.", "*traces an imagined lunar path with the fingertips and keeps the breath steady.*"},
+        HEAL = {"May the moon gently carry weariness away from this place.", "*lets a silver thread of light sparkle like dew between the hands.*"},
+        MIND_BLAST = {"Twilight knows thoughts that noon never hears.", "*follows the slender boundary between moonlight and shadow with the eyes.*"},
+    },
+    DRAENEI = {
+        INNER_FOCUS = {"The long journey taught me to inhabit a single moment fully.", "*holds a clear crystal still until its reflections settle.*"},
+        HEAL = {"Far from home, we can still give one another shelter.", "*lets a golden arc of light travel from a crystal across the hands.*"},
+        MIND_BLAST = {"Shadow reminds me of lost worlds, not lost hope.", "*studies a dark reflection in the crystal and slowly withdraws the hand.*"},
+    },
+    ORC = {
+        INNER_FOCUS = {"My thoughts are mine. Even anger must wait.", "*presses a fist to the chest and silently counts heartbeats.*"},
+        HEAL = {"The clan needs healing hands as well as strength.", "*holds both hands above the warm light and bows respectfully.*"},
+        MIND_BLAST = {"Not every call from darkness deserves an answer.", "*grips the ancestral amulet as dark sparks circle the fingers.*"},
+    },
+    TROLL = {
+        INNER_FOCUS = {"A pause in the rhythm belongs to music as much as the drumbeat.", "*holds a carved bead between two fingers and waits for the next breath.*"},
+        HEAL = {"May the loa smile when someone finds their feet again.", "*sways the hands gently as warm light rises.*"},
+        MIND_BLAST = {"Some stories are better told after sunrise.", "*turns a dark bead and listens to a faint irregular echo.*"},
+    },
+    TAUREN = {
+        INNER_FOCUS = {"The plains need not fall silent for me to hear my thoughts.", "*plants the hooves calmly and breathes in a steady rhythm.*"},
+        HEAL = {"The warmth of the sun does not belong solely to the strong.", "*opens broad hands and raises a gentle sunlit glow.*"},
+        MIND_BLAST = {"A thought can stray like a calf in the mist.", "*watches a dark thread settle over the hand like mist.*"},
+    },
+    UNDEAD = {
+        INNER_FOCUS = {"My concentration is excellent. No heartbeat to distract me, at least.", "*straightens the frayed stole and holds bony fingers motionless.*"},
+        HEAL = {"Living bodies are remarkably eager to mend. How encouraging.", "*holds cold hands in a warm glow and raises an eyebrow.*"},
+        MIND_BLAST = {"I know unpleasant thoughts. Some even live with me rent-free.", "*watches with a dry smile as shadow creeps over the knuckles.*"},
+    },
+    BLOODELF = {
+        INNER_FOCUS = {"Precision begins with intention, not gesture.", "*aligns three floating points of light in a perfect line.*"},
+        HEAL = {"Even a fine thread of light can bear a heavy burden.", "*guides a golden thread of light in a carefully measured arc.*"},
+        MIND_BLAST = {"Darkness is no ornament. It should not be worn out of vanity.", "*aligns a slender dark rune and studies its restless edges.*"},
+    },
+    HIGH_ELF = {
+        INNER_FOCUS = {"Centuries do not diminish the need for a clear thought.", "*holds the simple amulet still and follows a steady pulse of light.*"},
+        HEAL = {"We cannot restore lost years, but we can offer a new morning.", "*lets a bright glow travel along the engraving of the old amulet.*"},
+        MIND_BLAST = {"Not every memory should be revisited in the dark.", "*closes a hand around the amulet until a dark echo slowly fades.*"},
+    },
+}
+for race, spells in pairs(individual) do
+    for key, lines in pairs(spells) do pools[race][key] = lines end
 end
