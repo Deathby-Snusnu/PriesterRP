@@ -1,4 +1,10 @@
-## Aktueller Quellstand: 0.2.0 (unveröffentlicht)
+## Aktueller Quellstand: 0.2.1 (unveröffentlicht)
+
+- `PENANCE` und `DISPEL_MAGIC`: zulässige freundliche und feindliche Zielauflösung, zusätzlich Zielpools in DE/EN/FR. Selbst-, fehlende, neutrale und geheime Ziele bleiben namenlos.
+- `POWER_INFUSION`: vier selbstverträgliche Standardvarianten in jeder Sprache; Zielpools bleiben erhalten.
+- Keine Cast-, Chat-, Event- oder SavedVariables-Erweiterung. Lichtbrunnen unverändert; aktuelle Ingame-Verfügbarkeit noch zu prüfen.
+
+## Historischer Quellstand: 0.2.0 (unveröffentlicht)
 
 - Identische Rassen-Schulpools nicht mehr auf zahlreiche Fähigkeiten vervielfältigt; elf bestehende Volksprofile erhalten eigene Stimmen für INNER_FOCUS, HEAL und MIND_BLAST in drei Sprachen, zusätzlich zu den vier bisherigen individuellen Schlüsseln.
 - 24 allgemeine Fähigkeiten und manuelle RP-Szenen mit eigenen Dialogen und Emotes in allen Sprachen ergänzt.

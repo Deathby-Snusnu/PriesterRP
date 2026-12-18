@@ -3,7 +3,7 @@ local _, addon = ...
 addon.localeData = {deDE = {}, enUS = {}, frFR = {}}
 addon.availableLocales = {deDE = true, enUS = true, frFR = true}
 -- Category and targeting metadata from Forever spellbook 1.60.1.70790.
--- F: friendly target, A: hostile target, N: no target name.
+-- F: friendly target, A: hostile target, B: either, N: no target name.
 addon.spellGroups = {
     POWER_WORD_FORTITUDE = "D",
     POWER_WORD_SHIELD = "D",
@@ -63,6 +63,8 @@ addon.spellGroups = {
     SHADOWFORM = "S",
 }
 addon.spellTargets = {
+    PENANCE = "B",
+    DISPEL_MAGIC = "B",
     POWER_WORD_FORTITUDE = "F",
     POWER_WORD_SHIELD = "F",
     STARSHARDS = "A",

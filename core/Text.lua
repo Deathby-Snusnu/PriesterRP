@@ -9,6 +9,10 @@ local function targetName(key)
         if type(UnitCanAttack) ~= "function" or not UnitCanAttack("player", "target") then return nil end
     elseif mode == "F" then
         if type(UnitCanAssist) ~= "function" or not UnitCanAssist("player", "target") then return nil end
+    elseif mode == "B" then
+        local friendly = type(UnitCanAssist) == "function" and UnitCanAssist("player", "target")
+        local hostile = type(UnitCanAttack) == "function" and UnitCanAttack("player", "target")
+        if not friendly and not hostile then return nil end
     else return nil end
     if type(UnitIsUnit) == "function" and UnitIsUnit("target", "player") then return nil end
     local name = UnitName("target")

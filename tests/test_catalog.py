@@ -55,6 +55,8 @@ class PriestCatalogTests(unittest.TestCase):
         self.assertIn('UnitCanAssist("player", "target")', text)
         init = (ROOT / "locales/Init.lua").read_text(encoding="utf-8")
         self.assertIn('RENEW = "F"', init)
+        self.assertIn('PENANCE = "B"', init)
+        self.assertIn('DISPEL_MAGIC = "B"', init)
         self.assertIn('SHADOW_WORD_PAIN = "A"', init)
         self.assertNotIn('HOLY_NOVA = "A"', init)
         chat = (ROOT / "core/Chat.lua").read_text(encoding="utf-8")

@@ -91,6 +91,44 @@ state.hostile=true
 noTarget("RENEW")
 state.target="Trainingspuppe"
 env.math.random = defaultRandom
+-- Both spells may name a valid friendly OR hostile selection, across locales.
+for _, lang in ipairs({"deDE","enUS","frFR"}) do
+    addon.db.outputLanguage=lang
+    env.math.random=function(n) return math.min(2,n) end
+    for _, key in ipairs({"PENANCE","DISPEL_MAGIC"}) do
+        state.hostile=true
+        state.target="Trainingspuppe"
+        assert(addon.BuildText(key):find(state.target,1,true), lang..": hostile "..key)
+        state.hostile=false
+        state.target="Verbuendeter"
+        assert(addon.BuildText(key):find(state.target,1,true), lang..": friendly "..key)
+        state.target="Bromli"
+        noTarget(key)
+        state.target=nil
+        local expected=addon.localeData[lang].texts[key].gruppe[2]
+        assert(addon.BuildText(key)==expected, lang..": missing target "..key)
+        state.target="SECRET"
+        env.issecretvalue=function(value) return value=="SECRET" end
+        assert(addon.BuildText(key)==expected, lang..": secret target "..key)
+        env.issecretvalue=nil
+        state.target="Neutral"
+        local assist, attack=env.UnitCanAssist,env.UnitCanAttack
+        env.UnitCanAssist=function() return false end
+        env.UnitCanAttack=function() return false end
+        assert(addon.BuildText(key)==expected, lang..": neutral target "..key)
+        env.UnitCanAssist,env.UnitCanAttack=assist,attack
+    end
+    state.hostile=false
+    state.target="Bromli"
+    local pool=addon.localeData[lang].texts.POWER_INFUSION.gruppe
+    for i=1,#pool do
+        env.math.random=function() return i end
+        assert(addon.BuildText("POWER_INFUSION")==pool[i],lang..": self infusion")
+    end
+end
+state.hostile=true
+state.target="Trainingspuppe"
+env.math.random=defaultRandom
 local required={"POWER_WORD_SHIELD","RENEW","PENANCE","HOLY_NOVA",
     "SHADOW_WORD_PAIN","SHADOW_WORD_DEATH","SHADOWFORM","LIGHTWELL_RENEW"}
 for _,lang in ipairs({"deDE","enUS","frFR"}) do

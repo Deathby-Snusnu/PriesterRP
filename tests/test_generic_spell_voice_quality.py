@@ -25,6 +25,7 @@ SPELLS = (
     "CHASTISE", "ABOLISH_DISEASE", "LIGHTWELL", "LIGHTWELL_RENEW",
 )
 TARGETED = {
+    "PENANCE", "DISPEL_MAGIC",
     "POWER_WORD_SHIELD", "POWER_INFUSION", "RENEW", "RESURRECTION",
     "FLASH_HEAL", "HOLY_FIRE", "SHADOW_WORD_PAIN", "MIND_BLAST",
     "POWER_WORD_FORTITUDE", "MANA_BURN", "LESSER_HEAL", "SMITE",
@@ -69,7 +70,10 @@ class GenericPriestSpellVoicesTests(unittest.TestCase):
                     if key in TARGETED:
                         self.assertIsNotNone(ziel, key)
                         self.assertEqual(len(ziel), 4, key)
-                        self.assertEqual(ziel[2:], gruppe[2:], key)
+                        if key != "POWER_INFUSION":
+                            self.assertEqual(ziel[2:], gruppe[2:], key)
+                        else:
+                            self.assertNotEqual(ziel[2], gruppe[2], "self-safe infusion emote")
                         self.assertEqual(ziel[1].count("%s"), 1, key)
                         self.assertNotIn("%s", gruppe[1], key)
                     else:
