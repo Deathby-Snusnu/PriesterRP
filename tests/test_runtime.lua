@@ -69,6 +69,38 @@ assert(addon.db.ambientEnabled==true)
 assert(type(addon.ResetAmbientTimer)=="function")
 addon.db.racialTextChance=0
 
+local function commandMessage(command, message, color)
+    local count = #state.messages
+    env.SlashCmdList.PRIESTERRP(command)
+    local body = color and "|cff" .. color .. message .. "|r" or message
+    assert(#state.messages == count + 1 and
+        state.messages[#state.messages] == "|cffFFFFFFPriesterRP:|r " .. body, command)
+end
+for _, case in ipairs({
+    {"list invalid", "Benutzung: /prrp list [racial|all]"},
+    {"ambient chance 101", "Benutzung: /prrp ambient chance 0-100"},
+    {"ambient interval 60 30", "Benutzung: /prrp ambient interval MIN MAX (30-7200s)"},
+    {"ambient invalid", "/prrp ambient [test|on|off|status|chance 0-100|combat on/off|interval MIN MAX]"},
+    {"music chance 101", "Benutzung: /prrp music chance 0-100"},
+    {"music invalid", "Benutzung: /prrp music on|off|status|chance 0-100"},
+    {"language invalid", "Benutzung: /prrp language deDE|enUS|frFR"},
+    {"channel INVALID", "Ungueltiger Kanal."},
+    {"chance 101", "Benutzung: /prrp chance 0-100"},
+    {"cooldown 3601", "Benutzung: /prrp cooldown 0-3600"},
+    {"racial 101", "Benutzung: /prrp racial 0-100"},
+    {"invalid", "Unbekannter Faehigkeits-Schluessel: INVALID (/prrp list)"},
+}) do
+    commandMessage(case[1], case[2], "FF6060")
+end
+addon.ready=false
+commandMessage("status", "Noch nicht initialisiert.", "FFD166")
+addon.ready=true
+addon.db.textChance=0
+commandMessage("ambient test", "Ambient derzeit blockiert (Klasse, Kampf, Cooldown oder Textchance).", "FFD166")
+addon.db.textChance=30
+commandMessage("channel SAY", "Kanal: SAY (Emotes bleiben /me)")
+commandMessage("channel", "channel: SAY")
+
 local function noTarget(key)
     local line = assert(addon.BuildText(key), "missing " .. key)
     assert(not line:find(state.target,1,true), key .. " leaked target")
