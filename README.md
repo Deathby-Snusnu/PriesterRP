@@ -1,4 +1,8 @@
-## Aktueller Quellstand: Version `0.2.0`
+## Aktueller Quellstand: Version `0.2.1`
+
+Sühne (`PENANCE`) und Magiebann (`DISPEL_MAGIC`) berücksichtigen freundliche und feindliche Ziele in DE/EN/FR. `POWER_INFUSION` besitzt zielneutrale Standardtexte für Selbstanwendung; bei einem gültigen freundlichen Ziel bleibt der bisherige Zielpool erhalten. Alle 62 allgemeinen RP-Schlüssel und 77 spezifischen Volks-Pools je Sprache bleiben bestehen. Keine neuen Cast-Zuordnungen, Events oder automatischen Chat-Ausgaben. Siehe [Zauberschlüssel-Audit](docs/SPELL_KEY_AUDIT.md).
+
+## Historischer Quellstand: Version `0.2.0`
 
 Redaktionelle Inhaltswelle: elf vorhandene Volksprofile mit jeweils sieben individuell verfassten Fähigkeitspools (Schild, Erneuerung, Schattenwort: Schmerz, Auferstehung, Innerer Fokus, Heilen, Gedankenschlag) in DE/EN/FR. Die pauschale Zuordnung identischer Schul-Pools zu 56 Fähigkeiten entfällt. Fähigkeiten ohne individuellen Rassenpool verwenden ihren allgemeinen, fähigkeitsspezifischen Pool. Die alten Schulmotive werden ohne Duplikate in Ambient übernommen. Zusätzlich 24 allgemeine Fähigkeiten und manuelle Szenen mit zwei eigenen Varianten je Sprache vertieft; alle 62 allgemeinen RP-Schlüssel bleiben erhalten. Das ist eine bewusste Verringerung der nominellen Rassen-Schlüsselabdeckung zugunsten tatsächlicher Individualität, keine vollständige Volk/Klasse-Matrix. Zielregeln, persönliche Texte, Chat, Events und SavedVariables bleiben unverändert. Ingame-Abnahme offen.
 
