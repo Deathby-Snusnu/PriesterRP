@@ -3,8 +3,8 @@ local _, addon = ...
 SLASH_PRIESTERRP1 = "/prrp"
 SLASH_PRIESTERRP2 = "/priester"
 
-local function notify(message)
-    print("|cffffaa55PriesterRP:|r " .. tostring(message))
+local function notify(message, level)
+    addon.Console.Notify(message, level)
 end
 addon.Notify = notify
 local languages = {de="deDE", en="enUS", fr="frFR", dede="deDE", enus="enUS", frfr="frFR"}
@@ -187,7 +187,7 @@ SlashCmdList["PRIESTERRP"] = function(message)
     if addon.HandleCommandQuery(command, arg, "/prrp") then return end
     if command == "help" or command == "?" then help()
     elseif command == "status" then addon.CommandStatus()
-    elseif command == "debug" then addon.CommandDebug("PRIEST", "0.2.1")
+    elseif command == "debug" then addon.CommandDebug("PRIEST")
     elseif command == "list" then listKeys(arg:lower())
     elseif command == "music" then HandleMusic(arg)
     elseif command == "ambient" then ambient(arg)
