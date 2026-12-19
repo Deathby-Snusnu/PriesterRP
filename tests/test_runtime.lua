@@ -84,11 +84,11 @@ for _, case in ipairs({
     {"music chance 101", "Benutzung: /prrp music chance 0-100"},
     {"music invalid", "Benutzung: /prrp music on|off|status|chance 0-100"},
     {"language invalid", "Benutzung: /prrp language deDE|enUS|frFR"},
-    {"channel INVALID", "Ungueltiger Kanal."},
+    {"channel INVALID", "Ungültiger Kanal."},
     {"chance 101", "Benutzung: /prrp chance 0-100"},
     {"cooldown 3601", "Benutzung: /prrp cooldown 0-3600"},
     {"racial 101", "Benutzung: /prrp racial 0-100"},
-    {"invalid", "Unbekannter Faehigkeits-Schluessel: INVALID (/prrp list)"},
+    {"invalid", "Unbekannter Fähigkeits-Schlüssel: INVALID (/prrp list)"},
 }) do
     commandMessage(case[1], case[2], "FF6060")
 end
