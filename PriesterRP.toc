@@ -1,7 +1,7 @@
 ## Interface: 16001
 ## Title: PriesterRP
 ## Notes: Mehrsprachige Priestertexte für Licht, Disziplin und Schatten
-## Version: 0.2.3
+## Version: 0.2.4
 ## SavedVariablesPerCharacter: PriesterRP_CharacterDB
 ## OptionalDeps: RPChatMod
 
