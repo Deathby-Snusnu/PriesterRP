@@ -1,3 +1,5 @@
+# Readme
+
 ## Aktueller Quellstand: 0.2.4 (unveröffentlicht)
 
 Sprachharmonisierung (RPAddOns #30): individuelle lokale Hilfe-, Status-, Debug-, Listen- und Fehlermeldungen nach Client-Sprache DE/EN/FR, einschließlich vorhandener Warn-/Fehlerpfade. Technische Kennungen, Befehlsgrammatik und RP-Ausgabesprache bleiben unabhängig. Keine Änderung an RP-Texten, Chatversand, Zaubererkennung, Makros oder SavedVariables. Quiet Login unverändert. Automatisierte Tests; Live-Abnahme offen.
@@ -61,11 +63,12 @@ Sechs optional abrufbare Songmotive und vier zusätzliche allgemeine Fähigkeite
 
 MusicRP ist standardmäßig deaktiviert. Die bestehenden Cooldown- und Chatregeln bleiben wirksam. Die TOC enthält die neue Versionsnummer **0.1.2** sowie die Runtime-Dateien `music/CreativeVoices.lua` und `music/MusicRP.lua`. RPTextStudio erkennt neuere Versionen im Development-Kanal nach Merge auf `main`; für Stable muss ein GitHub-Release `v0.1.2` mit passender TOC veröffentlicht werden. Vor Updates lokale Textanpassungen sichern und die Vorschau prüfen.
 
-# PriesterRP 0.1.1
+## PriesterRP 0.1.1
 
 ## Neue manuelle RP-Aktionen (0.1.1)
 
 6 ergänzende Textaktionen sind in DE/EN/FR verfügbar:
+
 - `BEDSIDE_PRAYER`
 - `SHRINE_VIGIL`
 - `CONFESSION`
@@ -80,9 +83,11 @@ werden nicht automatisch durch Spielereignisse ausgelöst.
 Eigenständiges WoW-Forever-Rollenspiel-AddOn für Priesterinnen und Priester. Dieses Repository wird als eigenständige Quelle für das RPAddOns-Submodul geführt.
 
 ## Installation
+
 `PriesterRP` (dieses Repository) nach `<WoW>/Interface/AddOns/PriesterRP` kopieren. Die Datei `PriesterRP.toc` muss unmittelbar im Ordner liegen. Die Interface-Angabe `16001` richtet sich an WoW Forever; die Ingame-Lauffähigkeit bleibt zu testen. KriegerRP und die anderen Klassen bleiben unabhängig.
 
 ## Befehle
+
 - `/prrp help` oder `/priester help`: Anleitung
 - `/prrp list`, `/prrp list racial`, `/prrp list all`: 56 Schlüssel bzw. Volkstexte anzeigen
 - `/prrp RENEW`, `/prrp POWER_WORD_SHIELD`, `/prrp SHADOW_WORD_PAIN`: RP-Text für Fähigkeit
@@ -93,6 +98,7 @@ Eigenständiges WoW-Forever-Rollenspiel-AddOn für Priesterinnen und Priester. D
 Die RP-Kommandos **wirken keine echten Zauber**. Für Makros `/cast <Zaubername>` und anschließend `/prrp <SCHLUESSEL>` verwenden. Texte bestätigen niemals den tatsächlichen Erfolg eines Casts. `LIGHTWELL_RENEW` ist kein direkt wirkbarer Priesterzauber, sondern ein gesonderter RP-Schlüssel.
 
 ## Sicherheit und Laufzeit
+
 - Priester-Only: `UnitClass("player") == "PRIEST"`; Klassenwechsel/RP aus anderem AddOn beeinflussen sich nicht.
 - Freundliche Ziele werden ausschließlich bei expliziten Heil-/Schutzschlüsseln eingesetzt; Gegner ausschließlich bei gerichteten Angriffen.
 - Gesprochene Texte gehen über den gewählten Chatkanal; mit `*...*` markierte Handlungen ausschließlich als `/me`.
@@ -102,12 +108,15 @@ Die RP-Kommandos **wirken keine echten Zauber**. Für Makros `/cast <Zaubername>
 - Kein externes AddOn zwingend notwendig. RPChatMod wird lediglich optional für Volkssprachen benutzt.
 
 ## Fähigkeiten
-Die `locales/Init.lua` führt die 56 Keys aus Disziplin, Heilig und Schatten einschließlich klassenspezifischer Talente und Volksfähigkeiten. Die Einträge wurden mit dem Forever-Zauberbuch (Build 1.60.1.70790) abgeglichen: https://foreverchanges.pro/spellbook/priest . Die Verfügbarkeit eines bestimmten Talents oder Volkszaubers ist charakterabhängig. Texte bilden keine Cast-Erkennung.
+
+Die `locales/Init.lua` führt die 56 Keys aus Disziplin, Heilig und Schatten einschließlich klassenspezifischer Talente und Volksfähigkeiten. Die Einträge wurden mit dem Forever-Zauberbuch (Build 1.60.1.70790) abgeglichen: <https://foreverchanges.pro/spellbook/priest> . Die Verfügbarkeit eines bestimmten Talents oder Volkszaubers ist charakterabhängig. Texte bilden keine Cast-Erkennung.
 
 ## Entwicklung
+
 `python -m unittest discover -s tests -p "test_*.py" -v` und `lua tests/test_runtime.lua` (Lua 5.1 oder 5.4). Ein manueller WoW-Clienttest der Slash-Befehle, Chat-Ausgabe, Ambient und SavedVariables ist erforderlich.
 
 ## Lizenz
+
 Lua-Code und Tests MPL-2.0 (`LICENSE-CODE`); kreative RP-Texte CC BY-SA 4.0 (`LICENSE-TEXTS`). Siehe `LICENSING.md` und `NOTICE`.
 
 ## Repository-Einbindung

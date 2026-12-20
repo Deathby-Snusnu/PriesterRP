@@ -1,3 +1,5 @@
+# Changelog
+
 ## Aktueller Quellstand: 0.2.4 (unveröffentlicht)
 
 Sprachharmonisierung (RPAddOns #30): individuelle lokale Hilfe-, Status-, Debug-, Listen- und Fehlermeldungen nach Client-Sprache DE/EN/FR, einschließlich vorhandener Warn-/Fehlerpfade. Technische Kennungen, Befehlsgrammatik und RP-Ausgabesprache bleiben unabhängig. Keine Änderung an RP-Texten, Chatversand, Zaubererkennung, Makros oder SavedVariables. Quiet Login unverändert. Automatisierte Tests; Live-Abnahme offen.
@@ -27,8 +29,6 @@ Einheitliche lokale Lade-, Hilfe- und Statusmeldungen (RPAddOns #30). Eine Login
 - Version `0.1.5` entspricht der TOC.
 - Gemeinsame Konsolenhilfe, Status, Debug, Sprachalias lang und lesende Abfragen. Keine Änderung der Textpools oder SavedVariables.
 
-# Changelog
-
 ## Aktueller Quellstand: 0.1.4 (unveröffentlicht)
 
 Version `0.1.4` entspricht der aktuellen TOC.
@@ -48,8 +48,8 @@ Version `0.1.4` entspricht der aktuellen TOC.
 - Alle Zusatzaktionen mit eigenen deutschen, englischen und französischen Ansagen und /me-Emotes, insgesamt 62 allgemeine RP-Schlüssel.
 - Sprachen- und Versionsprüfung ergänzt. Persönliche Texte und SavedVariables bleiben erhalten.
 
-
 ## 0.1.0 (Entwicklungsstand, 2026-11-05)
+
 - Vollständiger Grundkatalog von 56 Priester-Zauberschlüsseln gemäß Forever-Zauberbuch (Build 1.60.1.70790).
 - Eigene Klassen-RP-Texte in Deutsch, Englisch und Französisch mit /say und /me.
 - Priesterstimmen je Volk, optionales RPChatMod, Cooldown, Ausgabechance und Rollenspielkanäle.
