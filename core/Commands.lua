@@ -149,6 +149,7 @@ end
 local function help()
     notify("/prrp help | status | debug | list [racial|all]")
     addon.CommandHelp("/prrp")
+    notify("/prrp personal chance [0-100]")
     notify(L("/prrp <SCHLÜSSEL> (z.B. POWER_WORD_SHIELD), /prrp ambient [test|on|off|status]", "/prrp <KEY> (e.g. POWER_WORD_SHIELD), /prrp ambient [test|on|off|status]", "/prrp <CLÉ> (p. ex. POWER_WORD_SHIELD), /prrp ambient [test|on|off|status]"))
     notify("/prrp chance 0-100 | cooldown 0-3600 | racial 0-100")
     notify("/prrp ambient chance 0-100 | combat on/off | interval MIN MAX")
@@ -185,6 +186,7 @@ SlashCmdList["PRIESTERRP"] = function(message)
         addon.TryText("LANG")
         return
     end
+    if addon.HandlePersonalChanceCommand and addon.HandlePersonalChanceCommand(command, arg, "/prrp") then return end
     if addon.HandleCommandQuery(command, arg, "/prrp") then return end
     if command == "help" or command == "?" then help()
     elseif command == "status" then addon.CommandStatus()
